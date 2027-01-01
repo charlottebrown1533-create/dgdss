@@ -7,8 +7,8 @@ from datetime import datetime, timedelta
 
 from common import UTC, DataError, FETCH_POOL, cached, esc
 
-ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports"
-ESPN_V2 = "https://site.api.espn.com/apis/v2/sports"
+ESPN_SITE = "https://site.web.api.espn.com/apis/site/v2/sports"
+ESPN_V2 = "https://site.web.api.espn.com/apis/v2/sports"
 
 # key -> (sport, league code, display name, emoji)
 LEAGUES = OrderedDict([
