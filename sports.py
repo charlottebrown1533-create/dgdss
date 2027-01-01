@@ -7,8 +7,8 @@ from datetime import datetime, timedelta
 
 from common import UTC, DataError, FETCH_POOL, cached, esc
 
-ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports"
-ESPN_V2 = "https://site.api.espn.com/apis/v2/sports"
+ESPN_SITE = "https://site.web.api.espn.com/apis/site/v2/sports"
+ESPN_V2 = "https://site.web.api.espn.com/apis/v2/sports"
 
 # key -> (sport, league code, display name, emoji)
 LEAGUES = OrderedDict([
@@ -113,13 +113,23 @@ def parse_event(ev, key):
 
 
 def fetch_events(key, start, end):
+    """Matches from `start` to `end`. ESPN rejects day ranges, so ask for whole months and filter."""
     sport, code = LEAGUES[key][0], LEAGUES[key][1]
-    dates = start.strftime("%Y%m%d") if start == end else "%s-%s" % (start.strftime("%Y%m%d"), end.strftime("%Y%m%d"))
+    months, day = [], start.replace(day=1)
+    while day <= end:
+        months.append(day.strftime("%Y%m"))
+        day = (day + timedelta(days=32)).replace(day=1)
+    events = {}
     try:
-        data = cached("%s/%s/%s/scoreboard" % (ESPN_SITE, sport, code), {"dates": dates, "limit": 300}, ttl=45)
-        return [p for p in (parse_event(e, key) for e in (data.get("events") or [])) if p]
+        for month in months:
+            data = cached("%s/%s/%s/scoreboard" % (ESPN_SITE, sport, code), {"dates": month, "limit": 1000}, ttl=45)
+            for raw in data.get("events") or []:
+                p = parse_event(raw, key)
+                if p and (not p["dt"] or start <= p["dt"].date() <= end):
+                    events[p["id"]] = p
     except DataError:
         return None
+    return list(events.values())
 
 
 def fetch_many(keys, start, end):
