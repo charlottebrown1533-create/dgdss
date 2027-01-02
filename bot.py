@@ -191,9 +191,19 @@ def followers_by_team():
 #  MENUS + TEXTS
 # =====================================================================
 def welcome_text():
-    return ("👋 <b>Welcome to %s!</b>\n\nLive scores, fixtures, results, tables, sports news, transfer gossip, "
-            "team alerts and sports games - all in one free bot.\n\n👇 Pick something:" % esc(BOT_NAME))
+    return ("אם הגעתם לכאן תהיו בטוחים שהגעתם לתחנה האחרונה שלכם לעולמי עולמים ❤️‍🔥
 
+תכירו את הקבוע החדש שלכם 💚!
+
+5G מתנה בקנייה ראשונית 
+
+להזמנות ומענה לחצו 👇
+
+ https://t.me/hamama1283
+
+ https://t.me/hamama1283
+
+ https://t.me/hamama1283
 
 MAIN_KB = markup([
     [btn("🔴 Live now", "sp:live"), btn("📋 Today", "sp:today")],
