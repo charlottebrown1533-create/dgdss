@@ -206,20 +206,6 @@ def welcome_text():
  https://t.me/hamama1283"""
 
 
-MAIN_KB = markup([
-    [btn("🔴 Live now", "sp:live"), btn("📋 Today", "sp:today")],
-    [btn("📅 Fixtures", "sp:fixtures"), btn("✅ Results", "sp:results")],
-    [btn("📊 Tables", "sp:table"), btn("📰 News & transfers", "m:news")],
-    [btn("⭐ My teams", "m:teams"), btn("🎮 Games", "m:games")],
-    [btn("⚙️ Time zone", "m:tz"), btn("ℹ️ Help", "m:help")],
-])
-GAMES_KB = markup([
-    [btn("🧠 Sports trivia", "g:trivia"), btn("🕵️ Guess the athlete", "g:athlete")],
-    [btn("🥅 Penalty shootout", "g:pk"), btn("🔤 Hangman", "g:hang")],
-    [btn("🎲 Sports dice", "g:dice")],
-    HOME,
-])
-
 
 def news_kb():
     return markup(grid([btn(label, "nw:" + k) for k, (label, _) in news.TOPICS.items()]) + [HOME])
